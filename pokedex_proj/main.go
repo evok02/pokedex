@@ -11,6 +11,7 @@ import (
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
+	config := commands.ConfigInit()
 	for {
 		fmt.Print("\nPokedex > ")
 		scanner.Scan()
@@ -23,15 +24,20 @@ func main() {
 			registry := commands.GetRegistry()
 			if data, ok := registry[commandName]; ok{
 				execute := data.Callback
-				execute()
+				if commandName == "explore"{
+					execute(config, words[1])
+				} else {
+					err := execute(config)
+
+					if err != nil {
+					fmt.Errorf("Error occured: %w", err)
+				}
+				}
+				
 			} else {
 				fmt.Errorf("Unknown command")
 			}
-
-
 		}
-		
 	}
-
 }
 
