@@ -24,20 +24,32 @@ func main() {
 			registry := commands.GetRegistry()
 			if data, ok := registry[commandName]; ok{
 				execute := data.Callback
-				if commandName == "explore"{
-					execute(config, words[1])
-				} else {
-					err := execute(config)
-
+				switch commandName {
+				case "explore":
+					err := execute(config, words[1])
 					if err != nil {
-					fmt.Errorf("Error occured: %w", err)
-				}
+						fmt.Printf("%w\n", err)
+					}
+				case "catch":
+					err := execute(config, words[1])
+					if err != nil {
+						fmt.Printf("%w\n", err)
+					}
+				case "inspect":
+					err := execute(config, words[1])
+					if err != nil {
+						fmt.Printf("%w\n", err)
+					}
+				default:
+					err := execute(config)
+					if err != nil {
+						fmt.Printf("%w\n", err)
+					}
 				}
 				
-			} else {
-				fmt.Errorf("Unknown command")
-			}
-		}
+		} else { fmt.Printf("unknown command\n")} 		
 	}
 }
+}
+
 
